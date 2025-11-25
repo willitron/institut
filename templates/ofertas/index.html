@@ -5,7 +5,9 @@
 {% block content %}
 <h1>Lista de ofertas académicas</h1>
 
+{% if current_user and current_user.rol.nombre_rol != 'Estudiante' %}
 <a href="{{ url_for('oferta.create') }}" class="btn btn-success mb-3">Nueva oferta</a>
+{% endif %}
 
 <table class="table table-striped">
     <thead>
@@ -27,8 +29,10 @@
             <td>{{ item.paralelo.nombre_paralelo }}</td>
             <td>{{ item.gestion.nombre_gestion }}</td>
             <td>
+                {% if current_user and current_user.rol.nombre_rol != 'Estudiante' %}
                 <a href="{{ url_for('oferta.edit', id=item.id_oferta) }}" class="btn btn-warning btn-sm">Editar</a>
                 <a href="{{ url_for('oferta.delete', id=item.id_oferta) }}" class="btn btn-danger btn-sm">Eliminar</a>
+                {% endif %}
             </td>
         </tr>
         {% endfor %}

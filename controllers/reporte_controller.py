@@ -1,6 +1,7 @@
 import os
 import re
 from flask import request, redirect, url_for, Blueprint, flash, current_app, render_template, session
+from controllers.auth_controller import login_required, roles_required
 from models.reporte_model import Reporte
 from models.usuario_model import Usuario
 from models.inscripcion_model import Inscripcion   # 🔑 Importamos inscripciones
@@ -33,6 +34,9 @@ def index():
     return render_template("reportes/index.html", reportes=reportes)
 
 @reporte_dp.route("/create", methods=['GET', 'POST'])
+@reporte_dp.route("/create", methods=['GET', 'POST'])
+@login_required
+@roles_required('Administrador', 'Docente')
 def create():
     id_usuario = session.get('id_usuario')
     if not id_usuario:
@@ -170,6 +174,8 @@ def create():
 
 
 @reporte_dp.route("/edit/<int:id_reporte>", methods=['GET', 'POST'])
+@login_required
+@roles_required('Administrador', 'Docente')
 def edit(id_reporte):
     id_usuario = session.get('id_usuario')
     if not id_usuario:
@@ -310,6 +316,8 @@ def edit(id_reporte):
 
 
 @reporte_dp.route("/delete/<int:id_reporte>")
+@login_required
+@roles_required('Administrador', 'Docente')
 def delete(id_reporte):
     id_usuario = session.get('id_usuario')
     if not id_usuario:

@@ -4,6 +4,9 @@
 {% block title %}Reportes | Crear{% endblock %}
 
 {% block content %}
+{% if current_user and current_user.rol.nombre_rol == 'Estudiante' %}
+<div class="alert alert-danger">No tienes permisos para crear reportes desde aquí.</div>
+{% else %}
 <h1>Registro de reporte</h1>
 
 <form action="{{ url_for('reporte.create') }}" method="POST">
@@ -35,4 +38,5 @@
 
     <button type="submit" class="btn btn-primary">Generar reporte</button>
 </form>
+{% endif %}
 {% endblock %}

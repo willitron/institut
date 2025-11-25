@@ -4,7 +4,28 @@
 
 {% block content %}
 <div class="py-4">
-    <h2 class="mb-4">Bienvenido, {{ user.nombre_completo }}</h2>
+   <div style="text-align:center;">
+  <h2 class="mb-4" 
+      style="display:inline-block; background-color:blue; color:white; padding:10px; padding-left:3cm; padding-right:3cm; border-radius:25px; box-shadow:0px 8px 15px rgba(0,0,0,0.3);">
+    INSTITUTO TECNICO BALLIVIAN
+  </h2>
+</div>
+
+    <div style="text-align:center; margin-top:30px;">
+  <h2 class="mb-4"
+      style="display:inline-block;
+             background-color:#0056b3;
+             color:white;
+             padding:15px 3cm;
+             border-radius:30px;
+             box-shadow:0px 10px 20px rgba(0,0,0,0.3);
+             font-family:'Segoe UI', sans-serif;
+             font-size:24px;
+             font-weight:600;
+             line-height:1.4;">
+    Bienvenido al Sistema <br> {{ user.nombre_completo }}
+  </h2>
+</div>
     
     <!-- estadisticas por el momento solo llamanos el numero de inscritos es decir se CUENTAN -->
     <div class="row g-4 mb-4">
@@ -58,7 +79,7 @@
     </div>
     
 
- <!-- AQUI REDIRECCIONAMOS CON LSO ACCESOS RAPIDOS -->
+    <!-- AQUI REDIRECCIONAMOS CON LSO ACCESOS RAPIDOS -->
     <div class="row g-4">
         <div class="col-md-8">
             <div class="card">
@@ -68,19 +89,19 @@
                     </h5>
                     <div class="row g-3">
                         <div class="col-md-4">
-                            <a href="#" class="btn btn-outline-primary w-100 py-3">
+                            <a href="{{ url_for('estudiante.create') }}" class="btn btn-outline-primary w-100 py-3">
                                 <i class="bi bi-person-plus-fill d-block mb-2" style="font-size: 2rem;"></i>
                                 Nuevo Estudiante
                             </a>
                         </div>
                         <div class="col-md-4">
-                            <a href="#" class="btn btn-outline-success w-100 py-3">
+                            <a href="{{ url_for('docente.create') }}" class="btn btn-outline-success w-100 py-3">
                                 <i class="bi bi-person-badge-fill d-block mb-2" style="font-size: 2rem;"></i>
                                 Nuevo Docente
                             </a>
                         </div>
                         <div class="col-md-4">
-                            <a href="#" class="btn btn-outline-danger w-100 py-3">
+                            <a href="{{ url_for('inscripcion.create') }}" class="btn btn-outline-danger w-100 py-3">
                                 <i class="bi bi-clipboard-check-fill d-block mb-2" style="font-size: 2rem;"></i>
                                 Nueva Inscripción
                             </a>
@@ -89,7 +110,7 @@
                 </div>
             </div>
         </div>
-        
+
         <div class="col-md-4">
             <div class="card">
                 <div class="card-body">

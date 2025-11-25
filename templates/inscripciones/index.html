@@ -5,7 +5,9 @@
 {% block content %}
 <h1>Lista de inscripciones</h1>
 
+{% if current_user and current_user.rol.nombre_rol != 'Estudiante' %}
 <a href="{{ url_for('inscripcion.create') }}" class="btn btn-success mb-3">Nueva inscripción</a>
+{% endif %}
 
 <table class="table table-striped">
     <thead>
@@ -27,8 +29,10 @@
             <td>{{ item.fecha_inscripcion.strftime('%d/%m/%Y') }}</td>
             <td>{{ item.estado }}</td>
             <td>
+                {% if current_user and current_user.rol.nombre_rol != 'Estudiante' %}
                 <a href="{{ url_for('inscripcion.edit', id=item.id_inscripcion) }}" class="btn btn-warning btn-sm">Editar</a>
                 <a href="{{ url_for('inscripcion.delete', id=item.id_inscripcion) }}" class="btn btn-danger btn-sm">Eliminar</a>
+                {% endif %}
             </td>
         </tr>
         {% endfor %}

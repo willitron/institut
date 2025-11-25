@@ -1,6 +1,7 @@
 from flask import request, redirect, url_for, Blueprint
 from models.gestion_model import GestionAcademica
 from views import gestion_view
+from controllers.auth_controller import login_required, roles_required
 
 gestion_dp = Blueprint('gestion', __name__, url_prefix="/gestiones")
 
@@ -10,6 +11,8 @@ def index():
     return gestion_view.list(gestiones)
 
 @gestion_dp.route("/create", methods=['GET','POST'])
+@login_required
+@roles_required('Administrador')
 def create():
     if request.method == 'POST':
         gestion = GestionAcademica(
@@ -24,6 +27,8 @@ def create():
     return gestion_view.create()
 
 @gestion_dp.route("/edit/<int:id>", methods=['GET','POST'])
+@login_required
+@roles_required('Administrador')
 def edit(id):
     gestion = GestionAcademica.get_by_id(id)
     if request.method == 'POST':
@@ -38,6 +43,8 @@ def edit(id):
     return gestion_view.edit(gestion)
 
 @gestion_dp.route("/delete/<int:id>")
+@login_required
+@roles_required('Administrador')
 def delete(id):
     gestion = GestionAcademica.get_by_id(id)
     gestion.delete()

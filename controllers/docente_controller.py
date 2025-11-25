@@ -2,6 +2,7 @@ from flask import request, redirect, url_for, Blueprint
 from models.docente_model import Docente
 from models.usuario_model import Usuario
 from views import docente_view
+from controllers.auth_controller import login_required, roles_required
 
 docente_dp = Blueprint('docente', __name__, url_prefix="/docentes")
 
@@ -11,6 +12,8 @@ def index():
     return docente_view.list(docentes)
 
 @docente_dp.route("/create", methods=['GET','POST'])
+@login_required
+@roles_required('Administrador')
 def create():
     if request.method == 'POST':
         docente = Docente(
@@ -27,6 +30,8 @@ def create():
     return docente_view.create(usuarios)
 
 @docente_dp.route("/edit/<int:id>", methods=['GET','POST'])
+@login_required
+@roles_required('Administrador')
 def edit(id):
     docente = Docente.get_by_id(id)
     if request.method == 'POST':
@@ -41,6 +46,8 @@ def edit(id):
     return docente_view.edit(docente, usuarios)
 
 @docente_dp.route("/delete/<int:id>")
+@login_required
+@roles_required('Administrador')
 def delete(id):
     docente = Docente.get_by_id(id)
     docente.delete()

@@ -4,6 +4,7 @@ from models.estudiante_model import Estudiante
 from models.oferta_model import Oferta
 from views import inscripcion_view
 from datetime import datetime
+from controllers.auth_controller import login_required, roles_required
 
 inscripcion_dp = Blueprint('inscripcion', __name__, url_prefix="/inscripciones")
 
@@ -13,6 +14,8 @@ def index():
     return inscripcion_view.list(inscripciones)
 
 @inscripcion_dp.route("/create", methods=['GET','POST'])
+@login_required
+@roles_required('Administrador')
 def create():
     if request.method == 'POST':
         fecha = datetime.strptime(request.form['fecha_inscripcion'], '%Y-%m-%d')
@@ -29,6 +32,8 @@ def create():
     return inscripcion_view.create(estudiantes, ofertas)
 
 @inscripcion_dp.route("/edit/<int:id>", methods=['GET','POST'])
+@login_required
+@roles_required('Administrador')
 def edit(id):
     inscripcion = Inscripcion.get_by_id(id)
     if request.method == 'POST':
@@ -44,6 +49,8 @@ def edit(id):
     return inscripcion_view.edit(inscripcion, estudiantes, ofertas)
 
 @inscripcion_dp.route("/delete/<int:id>")
+@login_required
+@roles_required('Administrador')
 def delete(id):
     inscripcion = Inscripcion.get_by_id(id)
     inscripcion.delete()

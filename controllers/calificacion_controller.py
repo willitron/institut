@@ -2,6 +2,7 @@ from flask import request, redirect, url_for, Blueprint
 from models.calificacion_model import Calificacion
 from models.inscripcion_model import Inscripcion
 from views import calificacion_view
+from controllers.auth_controller import login_required, roles_required
 
 calificacion_dp = Blueprint('calificacion', __name__, url_prefix="/calificaciones")
 
@@ -11,6 +12,8 @@ def index():
     return calificacion_view.list(calificaciones)
 
 @calificacion_dp.route("/create", methods=['GET','POST'])
+@login_required
+@roles_required('Administrador', 'Docente')
 def create():
     if request.method == 'POST':
         calificacion = Calificacion(
@@ -18,7 +21,6 @@ def create():
             nota1=float(request.form['nota1']),
             nota2=float(request.form['nota2']),
             nota3=float(request.form['nota3']),
-            nota_final=float(request.form['nota_final']),
             estado_academico=request.form['estado_academico']
         )
         calificacion.save()
@@ -27,6 +29,8 @@ def create():
     return calificacion_view.create(inscripciones)
 
 @calificacion_dp.route("/edit/<int:id>", methods=['GET','POST'])
+@login_required
+@roles_required('Administrador', 'Docente')
 def edit(id):
     calificacion = Calificacion.get_by_id(id)
     if request.method == 'POST':
@@ -34,7 +38,6 @@ def edit(id):
             nota1=float(request.form['nota1']),
             nota2=float(request.form['nota2']),
             nota3=float(request.form['nota3']),
-            nota_final=float(request.form['nota_final']),
             estado_academico=request.form['estado_academico']
         )
         return redirect(url_for('calificacion.index'))
@@ -42,6 +45,8 @@ def edit(id):
     return calificacion_view.edit(calificacion, inscripciones)
 
 @calificacion_dp.route("/delete/<int:id>")
+@login_required
+@roles_required('Administrador', 'Docente')
 def delete(id):
     calificacion = Calificacion.get_by_id(id)
     calificacion.delete()

@@ -3,6 +3,9 @@
 {% block title %}Calificaciones | Crear{% endblock %}
 
 {% block content %}
+{% if current_user and current_user.rol.nombre_rol == 'Estudiante' %}
+<div class="alert alert-danger">No tienes permisos para crear calificaciones.</div>
+{% else %}
 <h1>Registro de calificación</h1>
 
 <form action="{{ url_for('calificacion.create') }}" method="POST">
@@ -51,4 +54,5 @@
 
     <button type="submit" class="btn btn-primary">Registrar</button>
 </form>
+{% endif %}
 {% endblock %}

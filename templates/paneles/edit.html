@@ -3,6 +3,9 @@
 {% block title %}Panel | Editar{% endblock %}
 
 {% block content %}
+{% if current_user and current_user.rol.nombre_rol == 'Estudiante' %}
+<div class="alert alert-danger">No tienes permisos para editar anuncios del panel.</div>
+{% else %}
 <h1>Editar anuncio del panel</h1>
 
 <form action="{{ url_for('panel.edit', id=panel.id_panel) }}" method="POST">
@@ -20,4 +23,5 @@
     </div>
     <button type="submit" class="btn btn-primary">Actualizar</button>
 </form>
+{% endif %}
 {% endblock %}

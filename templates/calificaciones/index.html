@@ -7,7 +7,9 @@
 {% block content %}
 <h1>Lista de calificaciones</h1>
 
+{% if current_user and current_user.rol.nombre_rol != 'Estudiante' %}
 <a href="{{ url_for('calificacion.create') }}" class="btn btn-success mb-3">Nueva calificación</a>
+{% endif %}
 
 <div class="table-responsive table-custom">
     <table class="table table-striped align-middle">
@@ -50,8 +52,10 @@
                     {% endif %}
                 </td>
                 <td>
+                    {% if current_user and current_user.rol.nombre_rol != 'Estudiante' %}
                     <a href="{{ url_for('calificacion.edit', id=item.id_calificacion) }}" class="btn btn-warning btn-sm">Editar</a>
                     <a href="{{ url_for('calificacion.delete', id=item.id_calificacion) }}" class="btn btn-danger btn-sm">Eliminar</a>
+                    {% endif %}
                 </td>
             </tr>
             {% endfor %}

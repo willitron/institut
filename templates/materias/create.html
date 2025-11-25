@@ -3,6 +3,9 @@
 {% block title %}Materias | Crear{% endblock %}
 
 {% block content %}
+{% if current_user and current_user.rol.nombre_rol == 'Estudiante' %}
+<div class="alert alert-danger">No tienes permisos para crear materias.</div>
+{% else %}
 <h1>Registro de materia</h1>
 
 <form action="{{ url_for('materia.create') }}" method="POST">
@@ -25,4 +28,5 @@
     </div>
     <button type="submit" class="btn btn-primary">Registrar</button>
 </form>
+{% endif %}
 {% endblock %}

@@ -37,9 +37,15 @@ class Calificacion(db.Model):
         return Calificacion.query.get(id_calificacion)
 
     def update(self, **kwargs):
+        # Sólo actualizar atributos que correspondan a columnas de la tabla
+        column_keys = set(self.__table__.columns.keys())
         for key, value in kwargs.items():
-            if value is not None:
-                setattr(self, key, value)
+            if value is None:
+                continue
+            if key not in column_keys:
+                # Evitar asignar propiedades calculadas (p.ej. nota_final) u otros atributos no persistentes
+                continue
+            setattr(self, key, value)
         db.session.commit()
 
     def delete(self):

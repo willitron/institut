@@ -3,6 +3,9 @@
 {% block title %}Docentes | Editar{% endblock %}
 
 {% block content %}
+{% if current_user and current_user.rol.nombre_rol == 'Estudiante' %}
+<div class="alert alert-danger">No tienes permisos para editar docentes.</div>
+{% else %}
 <h1>Editar docente</h1>
 
 <form action="{{ url_for('docente.edit', id=docente.id_docente) }}" method="POST">
@@ -43,4 +46,5 @@
     </div>
     <button type="submit" class="btn btn-primary">Actualizar</button>
 </form>
+{% endif %}
 {% endblock %}

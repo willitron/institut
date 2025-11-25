@@ -5,7 +5,9 @@
 {% block content %}
 <h1>Lista de estudiantes</h1>
 
+{% if current_user and current_user.rol.nombre_rol != 'Estudiante' %}
 <a href="{{ url_for('estudiante.create') }}" class="btn btn-success mb-3">Nuevo estudiante</a>
+{% endif %}
 
 <table class="table table-striped">
     <thead>
@@ -29,8 +31,10 @@
             <td>{{ item.correo }}</td>
             <td>{{ item.usuario.usuario }}</td>
             <td>
+                {% if current_user and current_user.rol.nombre_rol != 'Estudiante' %}
                 <a href="{{ url_for('estudiante.edit', id=item.id_estudiante) }}" class="btn btn-warning btn-sm">Editar</a>
                 <a href="{{ url_for('estudiante.delete', id=item.id_estudiante) }}" class="btn btn-danger btn-sm">Eliminar</a>
+                {% endif %}
             </td>
         </tr>
         {% endfor %}

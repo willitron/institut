@@ -27,6 +27,23 @@ def admin_required(f):
         return f(*args, **kwargs)
     return decorated_function
 
+def roles_required(*allowed_roles):
+    """Decorator para permitir acceso solo a usuarios cuyo rol está en allowed_roles.
+    Uso: @roles_required('Administrador','Docente')"""
+    def wrapper(f):
+        @wraps(f)
+        def decorated(*args, **kwargs):
+            if 'id_usuario' not in session:
+                flash('Debes iniciar sesión', 'warning')
+                return redirect(url_for('auth.login'))
+            user = Usuario.get_by_id(session['id_usuario'])
+            if user is None or user.rol.nombre_rol not in allowed_roles:
+                flash('No tienes permisos para acceder a esta sección', 'danger')
+                return redirect(url_for('dashboard'))
+            return f(*args, **kwargs)
+        return decorated
+    return wrapper
+
 @auth_bp.route('/login', methods=['GET', 'POST'])
 def login():
     if 'id_usuario' in session:

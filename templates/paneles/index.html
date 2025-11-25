@@ -5,7 +5,9 @@
 {% block content %}
 <h1>Panel informativo</h1>
 
+{% if current_user and current_user.rol.nombre_rol != 'Estudiante' %}
 <a href="{{ url_for('panel.create') }}" class="btn btn-success mb-3">Nuevo anuncio</a>
+{% endif %}
 
 <table class="table table-striped">
     <thead>
@@ -25,8 +27,10 @@
             <td>{{ item.contenido }}</td>
             <td>{{ item.fecha.strftime('%d/%m/%Y') }}</td>
             <td>
+                {% if current_user and current_user.rol.nombre_rol != 'Estudiante' %}
                 <a href="{{ url_for('panel.edit', id=item.id_panel) }}" class="btn btn-warning btn-sm">Editar</a>
                 <a href="{{ url_for('panel.delete', id=item.id_panel) }}" class="btn btn-danger btn-sm">Eliminar</a>
+                {% endif %}
             </td>
         </tr>
         {% endfor %}

@@ -5,6 +5,7 @@ from models.docente_model import Docente
 from models.paralelo_model import Paralelo
 from models.gestion_model import GestionAcademica
 from views import oferta_view
+from controllers.auth_controller import login_required, roles_required
 
 oferta_dp = Blueprint('oferta', __name__, url_prefix="/ofertas")
 
@@ -14,6 +15,8 @@ def index():
     return oferta_view.list(ofertas)
 
 @oferta_dp.route("/create", methods=['GET','POST'])
+@login_required
+@roles_required('Administrador')
 def create():
     if request.method == 'POST':
         oferta = Oferta(
@@ -31,6 +34,8 @@ def create():
     return oferta_view.create(materias, docentes, paralelos, gestiones)
 
 @oferta_dp.route("/edit/<int:id>", methods=['GET','POST'])
+@login_required
+@roles_required('Administrador')
 def edit(id):
     oferta = Oferta.get_by_id(id)
     if request.method == 'POST':
@@ -48,6 +53,8 @@ def edit(id):
     return oferta_view.edit(oferta, materias, docentes, paralelos, gestiones)
 
 @oferta_dp.route("/delete/<int:id>")
+@login_required
+@roles_required('Administrador')
 def delete(id):
     oferta = Oferta.get_by_id(id)
     oferta.delete()
