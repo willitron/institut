@@ -27,6 +27,7 @@ from controllers.calificacion_controller import calificacion_dp
 from controllers.reporte_controller import reporte_dp
 from controllers.panel_controller import panel_dp
 from controllers.permiso_controller import permiso_dp
+from controllers.landing_controller import landing_bp
 
 # Registrar blueprints
 app.register_blueprint(auth_bp, url_prefix='/auth')
@@ -44,6 +45,9 @@ app.register_blueprint(calificacion_dp, url_prefix='/calificaciones')
 app.register_blueprint(reporte_dp, url_prefix='/reportes')
 app.register_blueprint(panel_dp, url_prefix='/panel')
 app.register_blueprint(permiso_dp, url_prefix='/permisos')
+app.register_blueprint(landing_bp)
+
+
 
 @app.route('/')
 def index():
@@ -51,7 +55,7 @@ def index():
         return redirect(url_for('dashboard'))
     return redirect(url_for('auth.login'))
 
-@app.route('/dashboard')
+@app.route('/sistema')
 def dashboard():
     if 'id_usuario' not in session:   # 🔑 corregido
         return redirect(url_for('auth.login'))

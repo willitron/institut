@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Course - News</title>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="description" content="Course Project">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/bootstrap4/bootstrap.min.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='plugins/fontawesome-free-5.0.1/css/fontawesome-all.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/news_styles.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles/news_responsive.css') }}">
+</head>
+<body>
+
+<div class="super_container">
+
+    <!-- Header -->
+    <header class="header d-flex flex-row">
+        <div class="header_content d-flex flex-row align-items-center">
+
+            <!-- Logo -->
+            <div class="logo_container">
+                <div class="logo">
+                    <img src="{{ url_for('static', filename='images/logo.png') }}" alt="">
+                    <span>course</span>
+                </div>
+            </div>
+
+            <!-- Main Navigation -->
+            <nav class="main_nav_container">
+                <div class="main_nav">
+                    <ul class="main_nav_list">
+                        <li class="main_nav_item"><a href="{{ url_for('landing.index') }}">home</a></li>
+						<li class="main_nav_item"><a href="{{ url_for('landing.courses') }}">Cursos</a></li>
+						<li class="main_nav_item"><a href="{{ url_for('landing.elements') }}">Elementos</a></li>
+						<li class="main_nav_item"><a href="{{ url_for('landing.news') }}">Noticias</a></li>
+						<li class="main_nav_item"><a href="{{ url_for('landing.contact') }}">contactos</a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div>
+
+        <div class="header_side d-flex flex-row justify-content-center align-items-center" 
+		style="gap: 10px;">
+	   		<a href="{{ url_for('auth.login') }}" 
+				  style="color: #000; 
+						 font-size: 18px; 
+						 font-weight: 700; 
+						 text-decoration: none;">
+				   Iniciar sesión
+	   		</a>
+   		</div>
+
+        <!-- Hamburger -->
+        <div class="hamburger_container">
+            <i class="fas fa-bars trans_200"></i>
+        </div>
+    </header>
+
+    <!-- Menu -->
+    <div class="menu_container menu_mm">
+
+        <div class="menu_close_container">
+            <div class="menu_close"></div>
+        </div>
+
+        <div class="menu_inner menu_mm">
+            <div class="menu menu_mm">
+
+                <ul class="menu_list menu_mm">
+                    <li class="menu_item menu_mm"><a href="{{ url_for('landing.index') }}">Home</a></li>
+                    <li class="menu_item menu_mm"><a href="{{ url_for('landing.about') }}">About us</a></li>
+                    <li class="menu_item menu_mm"><a href="{{ url_for('landing.courses') }}">Courses</a></li>
+                    <li class="menu_item menu_mm"><a href="{{ url_for('landing.elements') }}">Elements</a></li>
+                    <li class="menu_item menu_mm"><a href="{{ url_for('landing.news') }}">News</a></li>
+                    <li class="menu_item menu_mm"><a href="{{ url_for('landing.contact') }}">Contact</a></li>
+                </ul>
+
+                <div class="menu_social_container menu_mm">
+                    <ul class="menu_social menu_mm">
+                        <li class="menu_social_item menu_mm"><a href="#"><i class="fab fa-pinterest"></i></a></li>
+                        <li class="menu_social_item menu_mm"><a href="#"><i class="fab fa-linkedin-in"></i></a></li>
+                        <li class="menu_social_item menu_mm"><a href="#"><i class="fab fa-instagram"></i></a></li>
+                        <li class="menu_social_item menu_mm"><a href="#"><i class="fab fa-facebook-f"></i></a></li>
+                        <li class="menu_social_item menu_mm"><a href="#"><i class="fab fa-twitter"></i></a></li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Home -->
+    <div class="home">
+        <div class="home_background_container prlx_parent">
+            <div class="home_background prlx" style="background-image:url('{{ url_for('static', filename='images/news_background.jpg') }}')"></div>
+        </div>
+        <div class="home_content">
+            <h1>The News</h1>
+        </div>
+    </div>
+
+    <!-- News -->
+    <div class="news">
+        <div class="container">
+            <div class="row">
+
+                <!-- News Column -->
+                <div class="col-lg-8">
+
+                    <div class="news_posts">
+
+                        <!-- News Post -->
+                        <div class="news_post">
+                            <div class="news_post_image">
+                                <img src="{{ url_for('static', filename='images/news_1.jpg') }}" alt="">
+                            </div>
+                            <div class="news_post_top d-flex flex-column flex-sm-row">
+                                <div class="news_post_date_container">
+                                    <div class="news_post_date d-flex flex-column align-items-center justify-content-center">
+                                        <div>18</div>
+                                        <div>dec</div>
+                                    </div>
+                                </div>
+                                <div class="news_post_title_container">
+                                    <div class="news_post_title">
+                                        <a href="">Why do you need a qualification?</a>
+                                    </div>
+                                    <div class="news_post_meta">
+                                        <span class="news_post_author"><a href="#">By Christian Smith</a></span>
+                                        <span>|</span>
+                                        <span class="news_post_comments"><a href="#">3 Comments</a></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="news_post_text">
+                                <p>In aliquam, augue a gravida rutrum...</p>
+                            </div>
+                            <div class="news_post_button text-center trans_200">
+                                <a href="">Read More</a>
+                            </div>
+                        </div>
+
+                        <!-- News Post 2 -->
+                        <div class="news_post">
+                            <div class="news_post_image">
+                                <img src="{{ url_for('static', filename='images/news_2.jpg') }}" alt="">
+                            </div>
+                            <div class="news_post_top d-flex flex-column flex-sm-row">
+                                <div class="news_post_date_container">
+                                    <div class="news_post_date d-flex flex-column align-items-center justify-content-center">
+                                        <div>18</div>
+                                        <div>dec</div>
+                                    </div>
+                                </div>
+                                <div class="news_post_title_container">
+                                    <div class="news_post_title">
+                                        <a href="">Our new courses just for you?</a>
+                                    </div>
+                                    <div class="news_post_meta">
+                                        <span class="news_post_author"><a href="#">By Christian Smith</a></span>
+                                        <span>|</span>
+                                        <span class="news_post_comments"><a href="#">3 Comments</a></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="news_post_text">
+                                <p>In aliquam, augue a gravida rutrum...</p>
+                            </div>
+                            <div class="news_post_button text-center trans_200">
+                                <a href="">Read More</a>
+                            </div>
+                        </div>
+
+                        <!-- News Post 3 -->
+                        <div class="news_post">
+                            <div class="news_post_image">
+                                <img src="{{ url_for('static', filename='images/news_3.jpg') }}" alt="">
+                            </div>
+                            <div class="news_post_top d-flex flex-column flex-sm-row">
+                                <div class="news_post_date_container">
+                                    <div class="news_post_date d-flex flex-column align-items-center justify-content-center">
+                                        <div>18</div>
+                                        <div>dec</div>
+                                    </div>
+                                </div>
+                                <div class="news_post_title_container">
+                                    <div class="news_post_title">
+                                        <a href="">Why take our graduate program??</a>
+                                    </div>
+                                    <div class="news_post_meta">
+                                        <span class="news_post_author"><a href="#">By Christian Smith</a></span>
+                                        <span>|</span>
+                                        <span class="news_post_comments"><a href="#">3 Comments</a></span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="news_post_text">
+                                <p>In aliquam, augue a gravida rutrum...</p>
+                            </div>
+                            <div class="news_post_button text-center trans_200">
+                                <a href="">Read More</a>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- Page Nav -->
+                    <div class="news_page_nav">
+                        <ul>
+                            <li class="active text-center trans_200"><a href="#">01</a></li>
+                            <li class="text-center trans_200"><a href="#">02</a></li>
+                            <li class="text-center trans_200"><a href="#">03</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="col-lg-4">
+                    <div class="sidebar">
+
+                        <!-- Archives -->
+                        <div class="sidebar_section">
+                            <div class="sidebar_section_title">
+                                <h3>Archives</h3>
+                            </div>
+                            <ul class="sidebar_list">
+                                <li class="sidebar_list_item"><a href="#">Design Courses</a></li>
+                                <li class="sidebar_list_item"><a href="#">All you need to know</a></li>
+                                <li class="sidebar_list_item"><a href="#">Uncategorized</a></li>
+                                <li class="sidebar_list_item"><a href="#">About Our Departments</a></li>
+                                <li class="sidebar_list_item"><a href="#">Choose the right course</a></li>
+                            </ul>
+                        </div>
+
+                        <!-- Latest Posts -->
+                        <div class="sidebar_section">
+                            <div class="sidebar_section_title">
+                                <h3>Latest posts</h3>
+                            </div>
+
+                            <div class="latest_posts">
+
+                                <div class="latest_post">
+                                    <div class="latest_post_image">
+                                        <img src="{{ url_for('static', filename='images/latest_1.jpg') }}" alt="">
+                                    </div>
+                                    <div class="latest_post_title">
+                                        <a href="">Why do you need a qualification?</a>
+                                    </div>
+                                </div>
+
+                                <div class="latest_post">
+                                    <div class="latest_post_image">
+                                        <img src="{{ url_for('static', filename='images/latest_2.jpg') }}" alt="">
+                                    </div>
+                                    <div class="latest_post_title">
+                                        <a href="">Why do you need a qualification?</a>
+                                    </div>
+                                </div>
+
+                                <div class="latest_post">
+                                    <div class="latest_post_image">
+                                        <img src="{{ url_for('static', filename='images/latest_3.jpg') }}" alt="">
+                                    </div>
+                                    <div class="latest_post_title">
+                                        <a href="">Why do you need a qualification?</a>
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+
+                        <!-- Tags -->
+                        <div class="sidebar_section">
+                            <div class="sidebar_section_title">
+                                <h3>Tags</h3>
+                            </div>
+                            <div class="tags d-flex flex-row flex-wrap">
+                                <div class="tag"><a href="#">Course</a></div>
+                                <div class="tag"><a href="#">Design</a></div>
+                                <div class="tag"><a href="#">FAQ</a></div>
+                                <div class="tag"><a href="#">Teachers</a></div>
+                                <div class="tag"><a href="#">School</a></div>
+                                <div class="tag"><a href="#">Graduate</a></div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+
+            <div class="newsletter">
+                <div class="row">
+                    <div class="col text-center">
+                        <h1>Subscribe to newsletter</h1>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col text-center">
+                        <div class="newsletter_form_container mx-auto">
+                            <form action="post">
+                                <div class="newsletter_form d-flex flex-md-row flex-column align-items-center justify-content-center">
+                                    <input id="newsletter_email" class="newsletter_email" type="email" placeholder="Email Address" required>
+                                    <button id="newsletter_submit" type="submit" class="newsletter_submit_btn trans_300">Subscribe</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer_content">
+                <div class="row">
+
+                    <div class="col-lg-3 footer_col">
+                        <div class="logo_container">
+                            <div class="logo">
+                                <img src="{{ url_for('static', filename='images/logo.png') }}" alt="">
+                                <span>course</span>
+                            </div>
+                        </div>
+                        <p>In aliquam, augue a gravida rutrum...</p>
+                    </div>
+
+                    <div class="col-lg-3 footer_col">
+                        <div class="footer_column_title">Menu</div>
+                        <ul>
+                            <li><a href="{{ url_for('landing.index') }}">Home</a></li>
+                            <li><a href="{{ url_for('landing.about') }}">About Us</a></li>
+                            <li><a href="{{ url_for('landing.courses') }}">Courses</a></li>
+                            <li><a href="{{ url_for('landing.news') }}">News</a></li>
+                            <li><a href="{{ url_for('landing.contact') }}">Contact</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="col-lg-3 footer_col">
+                        <div class="footer_column_title">Usefull Links</div>
+                        <ul>
+                            <li><a href="#">Testimonials</a></li>
+                            <li><a href="#">FAQ</a></li>
+                            <li><a href="#">Community</a></li>
+                            <li><a href="#">Campus Pictures</a></li>
+                            <li><a href="#">Tuitions</a></li>
+                        </ul>
+                    </div>
+
+                    <div class="col-lg-3 footer_col">
+                        <div class="footer_column_title">Contact</div>
+                        <ul>
+                            <li><img src="{{ url_for('static', filename='images/placeholder.svg') }}"> Blvd Libertad 34</li>
+                            <li><img src="{{ url_for('static', filename='images/smartphone.svg') }}"> 0034 37483 2445 322</li>
+                            <li><img src="{{ url_for('static', filename='images/envelope.svg') }}"> hello@company.com</li>
+                        </ul>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="footer_bar d-flex flex-column flex-sm-row align-items-center">
+                <span>Colorlib All rights reserved</span>
+
+                <div class="footer_social ml-sm-auto">
+                    <ul class="menu_social">
+                        <li><a href="#"><i class="fab fa-pinterest"></i></a></li>
+                        <li><a href="#"><i class="fab fa-linkedin-in"></i></a></li>
+                        <li><a href="#"><i class="fab fa-instagram"></i></a></li>
+                        <li><a href="#"><i class="fab fa-facebook-f"></i></a></li>
+                        <li><a href="#"><i class="fab fa-twitter"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+</div>
+
+<script src="{{ url_for('static', filename='js/jquery-3.2.1.min.js') }}"></script>
+<script src="{{ url_for('static', filename='styles/bootstrap4/popper.js') }}"></script>
+<script src="{{ url_for('static', filename='styles/bootstrap4/bootstrap.min.js') }}"></script>
+<script src="{{ url_for('static', filename='plugins/greensock/TweenMax.min.js') }}"></script>
+<script src="{{ url_for('static', filename='plugins/greensock/TimelineMax.min.js') }}"></script>
+<script src="{{ url_for('static', filename='plugins/scrollmagic/ScrollMagic.min.js') }}"></script>
+<script src="{{ url_for('static', filename='plugins/greensock/animation.gsap.min.js') }}"></script>
+<script src="{{ url_for('static', filename='plugins/greensock/ScrollToPlugin.min.js') }}"></script>
+<script src="{{ url_for('static', filename='plugins/scrollTo/jquery.scrollTo.min.js') }}"></script>
+<script src="{{ url_for('static', filename='plugins/easing/easing.js') }}"></script>
+<script src="{{ url_for('static', filename='js/news_custom.js') }}"></script>
+
+</body>
+</html>
